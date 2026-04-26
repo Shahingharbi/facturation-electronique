@@ -1,51 +1,62 @@
+import { ShieldCheck } from "lucide-react";
+
+const conformityBadges = [
+  { label: "Norme EN 16931", sub: "Standard européen" },
+  { label: "Factur-X", sub: "Format franco-allemand" },
+  { label: "UBL & CII", sub: "XML pur supportés" },
+  { label: "Plateforme Agréée", sub: "Routage officiel" },
+  { label: "Hébergement France", sub: "🇫🇷 Données souveraines" },
+  { label: "RGPD", sub: "Conformité totale" },
+];
+
 export function SocialProofSection() {
-  const brands = [
-    { name: "McDonald's", color: "#DA291C" },
-    { name: "Sephora", color: "#000000" },
-    { name: "Decathlon", color: "#0082C3" },
-    { name: "Carrefour", color: "#004E9A" },
-    { name: "Lacoste", color: "#004526" },
-    { name: "Yves Rocher", color: "#4A7C2E" },
-    { name: "KFC", color: "#E4002B" },
-    { name: "Etam", color: "#000000" },
-  ];
-
   return (
-    <section className="bg-white py-16 lg:py-20">
+    <section className="bg-white py-16 lg:py-20" id="conformite">
       <div className="mx-auto max-w-[1280px] px-6">
-        <p
-          className="text-center text-sm text-muted-foreground mb-10"
-          style={{ fontFamily: "var(--font-maison-neue)" }}
-        >
-          Le wallet mobile est déjà adopté par les plus grandes enseignes françaises.
-          Nous rendons cette technologie accessible à votre commerce.
-        </p>
+        <div className="flex flex-col items-center text-center">
+          <span
+            className="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-foreground"
+            style={{ fontFamily: "var(--font-maison-neue-extended)" }}
+          >
+            <ShieldCheck size={14} /> Conformité réforme 2026-2027
+          </span>
+          <h2
+            className="mt-5 text-2xl lg:text-[34px] leading-tight max-w-2xl"
+            style={{ fontFamily: "var(--font-ginto-nord)", fontWeight: 500 }}
+          >
+            Tous les standards officiels, sans complexité.
+          </h2>
+          <p
+            className="mt-4 text-base text-muted-foreground max-w-2xl"
+            style={{ fontFamily: "var(--font-maison-neue)" }}
+          >
+            Notre logiciel respecte la totalité du cadre réglementaire imposé
+            par la DGFiP : formats structurés, mentions obligatoires, transit
+            via Plateforme Agréée.
+          </p>
+        </div>
 
-        {/* Brand logos */}
-        <div className="flex flex-wrap justify-center items-center gap-x-12 gap-y-8">
-          {brands.map((brand) => (
+        <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {conformityBadges.map((b) => (
             <div
-              key={brand.name}
-              className="flex items-center justify-center opacity-40 hover:opacity-70 transition-opacity"
+              key={b.label}
+              className="rounded-2xl border border-border bg-beige px-4 py-5 text-center hover:bg-mint/40 transition-colors"
             >
-              <span
-                className="text-lg lg:text-xl font-bold tracking-tight"
-                style={{
-                  fontFamily: "var(--font-maison-neue-extended)",
-                  color: brand.color,
-                }}
+              <p
+                className="text-sm font-bold text-foreground"
+                style={{ fontFamily: "var(--font-maison-neue-extended)" }}
               >
-                {brand.name}
-              </span>
+                {b.label}
+              </p>
+              <p
+                className="mt-1 text-[11px] text-muted-foreground leading-tight"
+                style={{ fontFamily: "var(--font-maison-neue)" }}
+              >
+                {b.sub}
+              </p>
             </div>
           ))}
         </div>
-
-        {/* Source attribution */}
-        <p className="text-center text-xs text-muted-foreground/50 mt-8">
-          Ces enseignes utilisent le wallet mobile via des plateformes comme Captain Wallet.
-          Source : captainwallet.com
-        </p>
       </div>
     </section>
   );

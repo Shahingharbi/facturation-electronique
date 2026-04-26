@@ -3,13 +3,19 @@
 import { useState } from "react";
 import { TopBanner } from "@/components/TopBanner";
 import { Navbar } from "@/components/Navbar";
+import { TrustBar } from "@/components/TrustBar";
 import { HeroSection } from "@/components/HeroSection";
 import { SocialProofSection } from "@/components/SocialProofSection";
 import { WhyWalletSection } from "@/components/WhyWalletSection";
+import { WalletStatsSection } from "@/components/WalletStatsSection";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
 import { FeaturesSection } from "@/components/FeaturesSection";
-import { WalletStatsSection } from "@/components/WalletStatsSection";
+import { AudienceSection } from "@/components/AudienceSection";
+import { GoogleReviewsSection } from "@/components/GoogleReviewsSection";
 import { PricingSection } from "@/components/PricingSection";
+import { SuperIndepCallout } from "@/components/shared/SuperIndepCallout";
+import { BlogTeaserSection } from "@/components/BlogTeaserSection";
+import { FAQSection } from "@/components/FAQSection";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
 
@@ -23,12 +29,18 @@ export default function Home() {
         <Navbar bannerVisible={bannerVisible} />
         <main>
           <HeroSection />
+          <TrustBar />
           <SocialProofSection />
+          <WalletStatsSection />
           <WhyWalletSection />
           <HowItWorksSection />
           <FeaturesSection />
-          <WalletStatsSection />
+          <AudienceSection />
+          <GoogleReviewsSection />
           <PricingSection />
+          <SuperIndepCallout />
+          <BlogTeaserSection />
+          <FAQSection />
           <CTASection />
         </main>
         <Footer />

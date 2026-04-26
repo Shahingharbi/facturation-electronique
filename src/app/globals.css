@@ -10,11 +10,22 @@
   --font-heading: var(--font-ginto-nord), Arial, sans-serif;
   --font-sans: var(--font-maison-neue-extended), Arial, sans-serif;
   --font-body: var(--font-maison-neue), Arial, sans-serif;
-  --color-beige: #f9f7f0;
-  --color-beige-dark: #f2eee0;
-  --color-yellow: #fff382;
-  --color-yellow-hover: #ffe94d;
-  --color-dark: #1a1e22;
+
+  /* Brand: facturationelectroniquegratuite.fr */
+  --color-beige: #f4f8f1;
+  --color-beige-dark: #e8f1e3;
+  --color-mint: #d6f0c8;
+  --color-mint-dark: #b9e3a4;
+  --color-green: #b6e890;
+  --color-green-hover: #97d367;
+  --color-green-deep: #1f7a3a;
+  --color-dark: #14241a;
+
+  /* SuperIndep palette (CTA / brand callouts) - solid, no gradients */
+  --color-superindep: #1e0f58;
+  --color-superindep-pink: #ff779b;
+  --color-superindep-light: #f6e9ee;
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -55,23 +66,23 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #1a1e22;
+  --foreground: #14241a;
   --card: #ffffff;
-  --card-foreground: #1a1e22;
+  --card-foreground: #14241a;
   --popover: #ffffff;
-  --popover-foreground: #1a1e22;
-  --primary: #1a1e22;
+  --popover-foreground: #14241a;
+  --primary: #14241a;
   --primary-foreground: #ffffff;
-  --secondary: #f9f7f0;
-  --secondary-foreground: #1a1e22;
-  --muted: #f9f7f0;
-  --muted-foreground: #6b7280;
-  --accent: #fff382;
-  --accent-foreground: #1a1e22;
+  --secondary: #f4f8f1;
+  --secondary-foreground: #14241a;
+  --muted: #f4f8f1;
+  --muted-foreground: #5a6b5f;
+  --accent: #b6e890;
+  --accent-foreground: #14241a;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: rgba(26, 30, 34, 0.15);
-  --input: rgba(26, 30, 34, 0.15);
-  --ring: #1a1e22;
+  --border: rgba(20, 36, 26, 0.14);
+  --input: rgba(20, 36, 26, 0.14);
+  --ring: #14241a;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -105,4 +116,87 @@
     font-family: var(--font-ginto-nord), Arial, sans-serif;
     font-weight: 500;
   }
+}
+
+/* Smooth scroll for anchor navigation */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+/* Reusable utility for prose article body */
+.prose-fe p {
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+.prose-fe h2 {
+  font-family: var(--font-ginto-nord), Arial, sans-serif;
+  font-weight: 500;
+  font-size: 1.875rem;
+  line-height: 1.25;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  scroll-margin-top: 110px;
+}
+.prose-fe h3 {
+  font-family: var(--font-maison-neue-extended), Arial, sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 110px;
+}
+.prose-fe ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.prose-fe ul li {
+  margin-bottom: 0.5rem;
+  line-height: 1.7;
+}
+.prose-fe ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.prose-fe ol li {
+  margin-bottom: 0.5rem;
+  line-height: 1.7;
+}
+.prose-fe a {
+  color: var(--color-green-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-fe a:hover {
+  color: var(--color-superindep);
+}
+.prose-fe strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.prose-fe blockquote {
+  border-left: 4px solid var(--color-green);
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--color-muted-foreground);
+  margin: 1.5rem 0;
+}
+.prose-fe table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+.prose-fe th,
+.prose-fe td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+}
+.prose-fe thead th {
+  background: var(--color-beige);
+  font-family: var(--font-maison-neue-extended), Arial, sans-serif;
+  font-weight: 600;
 }

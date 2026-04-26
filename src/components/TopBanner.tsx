@@ -13,29 +13,45 @@ export function TopBanner({
   if (!visible) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-black text-white h-[52px] flex items-center justify-center px-6">
-      <p
-        className="text-sm font-semibold tracking-tight"
-        style={{ fontFamily: "var(--font-maison-neue-extended)" }}
-      >
-        Essai gratuit 14 jours, sans engagement, sans carte bancaire
-      </p>
-      <a
-        href="#pricing"
-        className="ml-6 border border-white rounded-full px-6 py-1.5 text-sm text-white hover:bg-white hover:text-black transition-colors duration-200"
-      >
-        Commencer maintenant
-      </a>
-      <button
-        onClick={() => {
-          setVisible(false);
-          onDismiss();
-        }}
-        className="absolute right-6 text-white hover:opacity-70 transition-opacity"
-        aria-label="Fermer la bannière"
-      >
-        <X size={16} />
-      </button>
+    <div
+      className="fixed top-0 left-0 right-0 z-50 text-white"
+      style={{
+        background: "#1e0f58",
+        height: 52,
+      }}
+    >
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 lg:px-6">
+        <div className="flex items-center gap-3">
+          <span
+            className="hidden sm:inline rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider"
+            style={{
+              background: "#ff779b",
+              color: "#1e0f58",
+              fontFamily: "var(--font-maison-neue-extended)",
+            }}
+          >
+            100% gratuit
+          </span>
+          <p
+            className="text-[13px] sm:text-sm font-medium"
+            style={{ fontFamily: "var(--font-maison-neue)" }}
+          >
+            <span className="hidden md:inline">Émettez vos factures électroniques 2026 — </span>
+            <span style={{ color: "#ff779b" }}>0 €, sans abonnement, sans CB.</span>
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setVisible(false);
+            onDismiss();
+          }}
+          aria-label="Fermer la bannière"
+          className="p-1.5 -mr-1 hover:opacity-70 transition-opacity"
+        >
+          <X size={16} />
+        </button>
+      </div>
     </div>
   );
 }

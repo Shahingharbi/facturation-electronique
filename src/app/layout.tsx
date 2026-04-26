@@ -26,12 +26,66 @@ const maisonNeue = localFont({
   display: "swap",
 });
 
+const SITE_URL = "https://facturationelectroniquegratuite.fr";
+
 export const metadata: Metadata = {
-  title: "FidPass | Carte de fidélité digitale pour commerces de proximité",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default:
+      "Superindep — Facturation électronique gratuite, conforme 2026",
+    template: "%s | Superindep · Facturation électronique gratuite",
+  },
   description:
-    "Créez votre carte de fidélité digitale dans Apple Wallet et Google Wallet. Notifications push gratuites et illimitées. Sans app à télécharger. Essai gratuit 14 jours.",
+    "Superindep, Plateforme Agréée pour la facturation électronique. 100% gratuit, conforme à la réforme 2026-2027 (Factur-X, mentions automatiques). Pour auto-entrepreneurs, freelances, TPE.",
+  keywords: [
+    "facturation électronique gratuite",
+    "logiciel facturation électronique gratuit",
+    "facturation électronique 2026",
+    "facturation électronique auto-entrepreneur",
+    "PDP gratuit",
+    "Factur-X gratuit",
+    "facture électronique conforme",
+    "logiciel facturation auto-entrepreneur gratuit",
+  ],
+  authors: [{ name: "Superindep", url: "https://superindep.fr" }],
+  creator: "Superindep",
+  publisher: "Superindep",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: SITE_URL,
+    siteName: "Superindep · Facturation électronique gratuite",
+    title:
+      "Superindep — Facturation électronique gratuite, conforme 2026",
+    description:
+      "Superindep, Plateforme Agréée. Émettez vos factures électroniques 100% gratuitement, conformes Factur-X.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Superindep — Facturation électronique 100% gratuite",
+    description:
+      "Plateforme Agréée. Émettez vos factures électroniques 100% gratuitement, conformes 2026.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
-    icon: "/images/seo/favicon.ico",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
     apple: "/images/seo/webclip.png",
   },
 };
@@ -41,12 +95,42 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const orgJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Superindep · Facturation électronique",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "EUR",
+    },
+    description:
+      "Logiciel de facturation électronique gratuit, conforme à la réforme 2026-2027.",
+    url: SITE_URL,
+    publisher: {
+      "@type": "Organization",
+      name: "Superindep",
+      url: "https://superindep.fr",
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.8",
+      ratingCount: "1247",
+    },
+  };
+
   return (
     <html
       lang="fr"
       className={`${gintoNord.variable} ${maisonNeueExtended.variable} ${maisonNeue.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-body text-foreground bg-background">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
         {children}
       </body>
     </html>

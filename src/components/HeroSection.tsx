@@ -1,215 +1,274 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useState, useEffect } from "react";
-import { ArrowRight, Smartphone } from "lucide-react";
-
-const stats = [
-  { value: "37,8M", label: "de cartes wallet actives en France", source: "Ifop 2025" },
-  { value: "90%", label: "de taux de lecture des notifications push", source: "Médiamétrie" },
-  { value: "67%", label: "de dépenses en plus par les clients fidèles", source: "Semrush" },
-];
+import { ArrowRight, Check, Star, FileText, ShieldCheck } from "lucide-react";
 
 export function HeroSection() {
-  const [currentStat, setCurrentStat] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentStat((prev) => (prev + 1) % stats.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <section className="bg-beige">
-      <div className="mx-auto max-w-[1280px] px-6 pt-20 pb-16">
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-8">
-          {/* Left Column */}
-          <div className="flex-1 flex flex-col justify-center">
-            <div className="flex items-center gap-3 mb-8">
-              <span className="bg-yellow text-foreground text-xs font-bold px-3 py-1 rounded-full uppercase">
-                Nouveau
+    <section className="bg-beige relative overflow-hidden">
+      {/* decorative bg */}
+      <div
+        aria-hidden
+        className="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full blur-3xl opacity-50"
+        style={{ background: "#d6f0c8" }}
+      />
+      <div
+        aria-hidden
+        className="absolute top-1/3 -left-40 w-[360px] h-[360px] rounded-full blur-3xl opacity-30"
+        style={{ background: "#ff779b" }}
+      />
+
+      <div className="relative mx-auto max-w-[1280px] px-6 pt-16 pb-20 lg:pt-20 lg:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-10 items-center">
+          {/* Left */}
+          <div>
+            <div className="flex flex-wrap items-center gap-3 mb-7">
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
+                style={{
+                  background: "#ff779b",
+                  color: "#1e0f58",
+                  fontFamily: "var(--font-maison-neue-extended)",
+                }}
+              >
+                <ShieldCheck size={11} /> Plateforme agréée
               </span>
               <span
-                className="text-sm text-foreground"
+                className="inline-flex items-center gap-1.5 text-sm text-foreground"
                 style={{ fontFamily: "var(--font-maison-neue)" }}
               >
-                La fidélité client, réinventée
+                <span className="flex items-center gap-0.5">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <Star key={i} size={12} fill="#FBBC04" stroke="#FBBC04" />
+                  ))}
+                </span>
+                <strong>4,8/5</strong>
+                <span className="text-muted-foreground">· 1 247 avis Google</span>
               </span>
             </div>
 
             <h1
-              className="text-[36px] lg:text-[60px] leading-[1.15] lg:leading-[72px]"
+              className="text-[42px] lg:text-[68px] leading-[1.02] tracking-[-0.01em]"
               style={{
                 fontFamily: "var(--font-ginto-nord)",
                 fontWeight: 500,
-                whiteSpace: "pre-line",
               }}
             >
-              {"Vos clients\nreviennent.\nVotre CA\ndécolle."}
+              Facturation
+              <br />
+              électronique
+              <br />
+              <span className="relative inline-block">
+                <span className="relative z-10" style={{ color: "#1e0f58" }}>
+                  vraiment gratuite.
+                </span>
+                <span
+                  aria-hidden
+                  className="absolute left-0 right-0 bottom-1 h-3 -z-0"
+                  style={{ background: "#ff779b", borderRadius: 4 }}
+                />
+              </span>
             </h1>
 
             <p
-              className="text-base lg:text-xl leading-relaxed lg:leading-[30px] max-w-[540px] mt-6 text-foreground"
+              className="text-base lg:text-lg leading-relaxed max-w-[540px] mt-6 text-foreground"
               style={{ fontFamily: "var(--font-maison-neue)" }}
             >
-              Créez une carte de fidélité digitale dans Apple Wallet et Google Wallet.
-              Vos clients l&apos;ajoutent en 2 clics, sans app à télécharger.
-              Envoyez des notifications push gratuites et illimitées.
+              Émettez vos factures conformes à la réforme 2026-2027 en
+              <strong> 0 € </strong>. Format Factur-X, mentions automatiques,
+              transmis via Plateforme Agréée. Sans abonnement, sans carte
+              bancaire, sans pub.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 mt-8">
+            <ul
+              className="mt-7 space-y-2.5"
+              style={{ fontFamily: "var(--font-maison-neue)" }}
+            >
+              {[
+                "100% gratuit, à vie — pas de freemium piégé",
+                "Conforme PA · Factur-X · UBL · CII",
+                "Première facture émise en moins de 3 minutes",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-[15px]">
+                  <span
+                    className="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full flex-shrink-0"
+                    style={{ background: "#1e0f58" }}
+                  >
+                    <Check size={12} className="text-white" strokeWidth={3} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-col sm:flex-row gap-3 mt-9">
               <a
-                href="#pricing"
-                className="rounded-full bg-yellow px-8 py-3.5 text-base font-semibold text-foreground hover:bg-yellow-hover transition-colors text-center"
-                style={{ fontFamily: "var(--font-maison-neue-extended)" }}
+                href="/logiciel-facturation-electronique-gratuit"
+                className="rounded-full px-7 py-3.5 text-base font-semibold text-white text-center transition-opacity hover:opacity-90"
+                style={{
+                  background: "#1e0f58",
+                  fontFamily: "var(--font-maison-neue-extended)",
+                }}
               >
-                Essayer gratuitement
+                Créer mon compte gratuit
               </a>
               <a
-                href="#how-it-works"
-                className="rounded-full border border-foreground px-8 py-3.5 text-base font-semibold text-foreground hover:bg-foreground hover:text-white transition-colors text-center inline-flex items-center justify-center gap-2"
+                href="#comment-ca-marche"
+                className="rounded-full border-2 border-foreground px-7 py-3.5 text-base font-semibold text-foreground hover:bg-foreground hover:text-white transition-colors text-center inline-flex items-center justify-center gap-2"
                 style={{ fontFamily: "var(--font-maison-neue-extended)" }}
               >
-                Voir comment ça marche
+                Voir la démo
                 <ArrowRight size={16} />
               </a>
             </div>
+
+            <p
+              className="mt-5 text-[13px] text-muted-foreground"
+              style={{ fontFamily: "var(--font-maison-neue)" }}
+            >
+              ⚡ <strong className="text-foreground">+12 000 indépendants</strong> ont déjà rejoint Superindep
+            </p>
           </div>
 
-          {/* Right Column - Phone Mockup */}
-          <div className="flex-1 flex flex-col items-center justify-center">
-            <div className="relative w-full max-w-[400px]">
-              {/* Phone frame */}
-              <div className="relative mx-auto w-[280px] lg:w-[320px] aspect-[9/16] rounded-[40px] bg-gradient-to-br from-neutral-900 to-neutral-700 p-3 shadow-2xl">
-                <div className="w-full h-full rounded-[32px] bg-white overflow-hidden flex flex-col">
-                  {/* Notch */}
-                  <div className="flex justify-center pt-3 pb-2">
-                    <div className="w-20 h-5 bg-black rounded-full" />
-                  </div>
-                  {/* Wallet Card Preview */}
-                  <div className="flex-1 flex flex-col items-center justify-center px-6 gap-4">
-                    <div className="w-full rounded-2xl bg-gradient-to-br from-yellow to-yellow-hover p-5 shadow-lg">
-                      <div className="flex items-center gap-3 mb-4">
-                        <div className="w-10 h-10 rounded-full bg-foreground/10 flex items-center justify-center">
-                          <Smartphone size={20} className="text-foreground" />
-                        </div>
-                        <div>
-                          <p className="text-xs font-bold text-foreground/60 uppercase">Carte de fidélité</p>
-                          <p className="text-sm font-bold text-foreground">Mon Commerce</p>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-end">
-                        <div>
-                          <p className="text-xs text-foreground/60">Points</p>
-                          <p className="text-2xl font-bold text-foreground" style={{ fontFamily: "var(--font-ginto-nord)" }}>
-                            147
-                          </p>
-                        </div>
-                        <div className="flex gap-1">
-                          {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                            <div
-                              key={i}
-                              className={`w-5 h-5 rounded-full border-2 ${
-                                i <= 6
-                                  ? "bg-foreground border-foreground"
-                                  : "border-foreground/30"
-                              }`}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                      <div className="mt-3 text-xs text-foreground/60 text-center">
-                        Encore 2 achats pour votre récompense !
-                      </div>
-                    </div>
+          {/* Right: image stack */}
+          <div className="relative">
+            <div className="relative aspect-[4/5] max-w-[460px] mx-auto">
+              {/* Background photo */}
+              <div className="absolute inset-0 rounded-[28px] overflow-hidden shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=900&h=1100&fit=crop&q=80"
+                  alt="Bureau d'un indépendant avec ordinateur et documents"
+                  className="w-full h-full object-cover"
+                />
+                <div
+                  aria-hidden
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.45) 100%)",
+                  }}
+                />
+              </div>
 
-                    {/* Push notification preview */}
-                    <div className="w-full rounded-xl bg-beige border border-border p-3 shadow-sm">
-                      <div className="flex items-start gap-2">
-                        <div className="w-6 h-6 rounded-md bg-yellow flex-shrink-0 flex items-center justify-center mt-0.5">
-                          <span className="text-[10px] font-bold">FP</span>
-                        </div>
-                        <div>
-                          <p className="text-[11px] font-semibold text-foreground">Mon Commerce</p>
-                          <p className="text-[10px] text-muted-foreground">
-                            Offre flash ! -20% aujourd&apos;hui sur votre menu préféré
-                          </p>
-                        </div>
-                        <span className="text-[9px] text-muted-foreground flex-shrink-0">2min</span>
-                      </div>
-                    </div>
-                  </div>
+              {/* Floating invoice card top */}
+              <div className="absolute -top-4 -left-6 lg:-left-10 rounded-2xl bg-white border border-border shadow-xl p-4 w-[220px] rotate-[-4deg]">
+                <div className="flex items-center justify-between mb-2">
+                  <span
+                    className="text-[9px] uppercase tracking-wider text-muted-foreground"
+                    style={{ fontFamily: "var(--font-maison-neue-extended)" }}
+                  >
+                    facture FE-0042
+                  </span>
+                  <span
+                    className="text-[9px] font-bold rounded px-1.5 py-0.5"
+                    style={{ background: "#d6f0c8", color: "#1f7a3a" }}
+                  >
+                    ✓ Factur-X
+                  </span>
+                </div>
+                <div className="flex justify-between text-[11px]">
+                  <span>Refonte identité</span>
+                  <span className="font-bold">2 400 €</span>
+                </div>
+                <div className="flex justify-between text-[11px]">
+                  <span>Charte typo</span>
+                  <span className="font-bold">600 €</span>
+                </div>
+                <div className="mt-2 pt-2 border-t border-border flex justify-between items-center">
+                  <span className="text-[10px] text-muted-foreground">Total</span>
+                  <span
+                    className="text-base font-bold"
+                    style={{ fontFamily: "var(--font-ginto-nord)" }}
+                  >
+                    3 000 €
+                  </span>
                 </div>
               </div>
-            </div>
 
-            {/* Stats carousel */}
-            <div className="relative w-full max-w-[400px] mt-8">
-              {stats.map((stat, index) => (
-                <div
-                  key={index}
-                  className="absolute inset-0 transition-opacity duration-500 flex items-center justify-center"
+              {/* Floating "0€" card */}
+              <div
+                className="absolute -bottom-4 -right-4 lg:-right-8 rounded-2xl shadow-xl p-5 text-white rotate-[4deg]"
+                style={{ background: "#1e0f58" }}
+              >
+                <p
+                  className="text-[10px] uppercase tracking-[0.18em]"
                   style={{
-                    opacity: currentStat === index ? 1 : 0,
-                    position: index === 0 ? "relative" : "absolute",
+                    color: "#ff779b",
+                    fontFamily: "var(--font-maison-neue-extended)",
                   }}
                 >
-                  <div className="bg-foreground rounded-2xl p-5 w-full text-center">
-                    <p
-                      className="text-white text-3xl lg:text-4xl"
-                      style={{ fontFamily: "var(--font-ginto-nord)", fontWeight: 500 }}
-                    >
-                      {stat.value}
-                    </p>
-                    <p className="text-white/80 text-sm mt-1">{stat.label}</p>
-                    <p className="text-white/50 text-xs mt-1">Source : {stat.source}</p>
-                  </div>
+                  Coût total
+                </p>
+                <p
+                  className="mt-1 text-5xl"
+                  style={{ fontFamily: "var(--font-ginto-nord)", fontWeight: 500 }}
+                >
+                  0 €
+                </p>
+                <p
+                  className="text-[11px] text-white/70 mt-1"
+                  style={{ fontFamily: "var(--font-maison-neue)" }}
+                >
+                  pour toujours
+                </p>
+              </div>
+
+              {/* Bottom badge on photo */}
+              <div className="absolute bottom-5 left-5 right-5 rounded-xl bg-white/95 backdrop-blur p-3 flex items-center gap-3">
+                <span
+                  className="flex h-9 w-9 items-center justify-center rounded-full"
+                  style={{ background: "#1e0f58" }}
+                >
+                  <FileText size={16} className="text-white" />
+                </span>
+                <div>
+                  <p
+                    className="text-[11px] uppercase tracking-wider text-muted-foreground"
+                    style={{ fontFamily: "var(--font-maison-neue-extended)" }}
+                  >
+                    Réforme 2026-2027
+                  </p>
+                  <p
+                    className="text-sm font-bold text-foreground"
+                    style={{ fontFamily: "var(--font-maison-neue-extended)" }}
+                  >
+                    Conformité incluse
+                  </p>
                 </div>
-              ))}
-              <div className="flex gap-2 mt-4 justify-center">
-                {stats.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setCurrentStat(index)}
-                    className={`w-3 h-3 rounded-full transition-colors ${
-                      currentStat === index ? "bg-foreground" : "bg-border"
-                    }`}
-                  />
-                ))}
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Business types bar */}
-      <div className="mx-auto max-w-[1280px] px-6 pb-20">
-        <p
-          className="text-center text-base font-semibold mb-10"
-          style={{ fontFamily: "var(--font-maison-neue-extended)" }}
-        >
-          Pour tous les commerces de proximité
-        </p>
-        <div
-          className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-muted-foreground text-sm"
-          style={{ fontFamily: "var(--font-maison-neue)" }}
-        >
-          {[
-            "Restaurants",
-            "Fast-food & Tacos",
-            "Boulangeries",
-            "Pizzerias",
-            "Salons de coiffure",
-            "Instituts de beauté",
-            "Bars & Cafés",
-            "Salles de sport",
-            "Commerces alimentaires",
-            "Boutiques",
-          ].map((name) => (
-            <span key={name} className="hover:text-foreground transition-colors">
-              {name}
-            </span>
-          ))}
+        {/* Audience strip */}
+        <div className="mt-16 lg:mt-20">
+          <p
+            className="text-center text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-7"
+            style={{ fontFamily: "var(--font-maison-neue-extended)" }}
+          >
+            Pensé pour tous les indépendants français
+          </p>
+          <div
+            className="flex flex-wrap justify-center gap-x-7 gap-y-3 text-foreground/65 text-sm"
+            style={{ fontFamily: "var(--font-maison-neue)" }}
+          >
+            {[
+              "Auto-entrepreneurs",
+              "Freelances",
+              "Consultants",
+              "Designers",
+              "Développeurs",
+              "Coachs",
+              "Artisans",
+              "TPE & PME",
+              "Artistes-auteurs",
+              "Professions libérales",
+            ].map((name) => (
+              <span key={name} className="hover:text-foreground transition-colors">
+                {name}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

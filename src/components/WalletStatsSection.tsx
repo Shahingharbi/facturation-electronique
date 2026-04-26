@@ -1,194 +1,177 @@
-import { ArrowUp } from "lucide-react";
+import { Calendar, AlertTriangle } from "lucide-react";
 
-const mainStats = [
+const timeline = [
   {
-    value: "90%",
-    label: "de taux de lecture des notifications wallet",
-    comparison: "vs 20% pour l'email",
-    source: "Médiamétrie",
+    date: "1er sept. 2026",
+    title: "Réception obligatoire pour TOUTES les entreprises",
+    detail:
+      "Toutes les entreprises assujetties à la TVA — y compris les auto-entrepreneurs en franchise — doivent être capables de recevoir des factures électroniques au format structuré.",
+    badge: "Tout le monde",
+    color: "bg-green text-foreground",
   },
   {
-    value: "4,8x",
-    label: "ROI moyen des programmes de fidélité",
-    comparison: "34,8% des programmes dépassent 500% de ROI",
-    source: "Antavo 2025",
+    date: "1er sept. 2026",
+    title: "Émission obligatoire pour Grandes Entreprises et ETI",
+    detail:
+      "Les entreprises de plus de 250 salariés (PME), les ETI et les grandes entreprises doivent émettre 100% de leurs factures B2B au format e-invoicing.",
+    badge: "GE & ETI",
+    color: "bg-foreground text-white",
   },
   {
-    value: "0 EUR",
-    label: "par notification push envoyée",
-    comparison: "vs 0,01 à 0,05 EUR par SMS",
-    source: "Mobiloud",
+    date: "1er sept. 2027",
+    title: "Émission obligatoire pour PME, TPE et auto-entrepreneurs",
+    detail:
+      "Toutes les autres entreprises basculent. Plus aucun PDF classique accepté en B2B. Format Factur-X, UBL ou CII obligatoire, transit par PA imposé.",
+    badge: "Tout le reste",
+    color: "bg-mint text-foreground",
   },
 ];
 
-const comparisonData = [
-  {
-    channel: "Wallet Push",
-    openRate: "90%",
-    ctr: "22%",
-    cost: "Gratuit",
-    retention: "85-95%",
-    barWidth: "w-[90%]",
-    barColor: "bg-yellow",
-  },
-  {
-    channel: "SMS",
-    openRate: "98%",
-    ctr: "8%",
-    cost: "0,05 EUR/msg",
-    retention: "N/A",
-    barWidth: "w-[98%]",
-    barColor: "bg-blue-400",
-  },
-  {
-    channel: "Email",
-    openRate: "20%",
-    ctr: "1%",
-    cost: "0,01 EUR/msg",
-    retention: "N/A",
-    barWidth: "w-[20%]",
-    barColor: "bg-gray-400",
-  },
-  {
-    channel: "App mobile",
-    openRate: "15%",
-    ctr: "4%",
-    cost: "10 000 EUR+",
-    retention: "25%",
-    barWidth: "w-[15%]",
-    barColor: "bg-red-400",
-  },
-];
-
-const additionalStats = [
-  { value: "37,8M", label: "de cartes wallet actives en France", source: "Ifop 2025" },
-  { value: "71%", label: "des Français jugent le wallet utile au quotidien", source: "Ifop 2025" },
-  { value: "85%", label: "des utilisateurs y stockent leurs cartes de fidélité", source: "Ifop 2025" },
-  { value: "+67%", label: "de dépenses par les clients fidèles vs nouveaux", source: "Semrush" },
+const compactStats = [
+  { value: "61", label: "PA immatriculées au 16 sept. 2024", source: "DGFiP" },
+  { value: "50 €", label: "amende par facture non conforme", source: "Loi de finances" },
+  { value: "15 000 €", label: "plafond annuel des sanctions", source: "Loi de finances" },
+  { value: "10 ans", label: "durée d'archivage légal des factures", source: "Code général des impôts" },
 ];
 
 export function WalletStatsSection() {
   return (
-    <section className="bg-beige py-20 lg:py-[86px]" id="stats">
+    <section className="bg-beige py-20 lg:py-[86px]" id="calendrier">
       <div className="mx-auto max-w-[1280px] px-6">
-        <h2
-          className="text-center text-3xl lg:text-[40px] lg:leading-[48px] font-semibold"
-          style={{ fontFamily: "var(--font-maison-neue-extended)" }}
-        >
-          Le wallet mobile en chiffres
-        </h2>
-        <p
-          className="text-center text-base text-muted-foreground mt-4 max-w-2xl mx-auto"
-          style={{ fontFamily: "var(--font-maison-neue)" }}
-        >
-          Des chiffres marché réels et vérifiables. Pas nos chiffres, ceux de l&apos;industrie.
-        </p>
-
-        {/* Main 3 stats */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-          {mainStats.map((stat) => (
-            <div key={stat.value} className="flex flex-col items-center">
-              <div className="flex items-center gap-2">
-                <ArrowUp size={28} strokeWidth={3} className="text-foreground" />
-                <span
-                  className="text-5xl lg:text-7xl text-foreground"
-                  style={{ fontFamily: "var(--font-ginto-nord)", fontWeight: 500 }}
-                >
-                  {stat.value}
-                </span>
-              </div>
-              <p
-                className="mt-3 text-base text-foreground font-semibold"
-                style={{ fontFamily: "var(--font-maison-neue-extended)" }}
-              >
-                {stat.label}
-              </p>
-              <p className="text-sm text-muted-foreground mt-1">{stat.comparison}</p>
-              <p className="text-xs text-muted-foreground/60 mt-1">Source : {stat.source}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Comparison table */}
-        <div className="mt-16 rounded-2xl bg-white p-8 lg:p-10 shadow-sm">
-          <h3
-            className="text-xl lg:text-2xl font-semibold mb-8"
+        <div className="text-center">
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-foreground"
             style={{ fontFamily: "var(--font-maison-neue-extended)" }}
           >
-            Wallet vs SMS vs Email vs App : le comparatif
-          </h3>
-
-          {/* Table header */}
-          <div className="hidden md:grid grid-cols-5 gap-4 pb-4 border-b border-border text-sm font-semibold text-muted-foreground">
-            <span>Canal</span>
-            <span>Taux d&apos;ouverture</span>
-            <span>Taux de clic</span>
-            <span>Coût</span>
-            <span>Rétention carte</span>
-          </div>
-
-          {/* Table rows */}
-          {comparisonData.map((row) => (
-            <div
-              key={row.channel}
-              className="grid grid-cols-1 md:grid-cols-5 gap-2 md:gap-4 py-4 border-b border-border last:border-0"
-            >
-              <span
-                className="font-semibold text-foreground"
-                style={{ fontFamily: "var(--font-maison-neue-extended)" }}
-              >
-                {row.channel}
-              </span>
-              <div className="flex items-center gap-2">
-                <span className="md:hidden text-xs text-muted-foreground">Ouverture :</span>
-                <div className="flex-1 flex items-center gap-2">
-                  <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-                    <div className={`h-full ${row.barColor} rounded-full ${row.barWidth}`} />
-                  </div>
-                  <span className="text-sm font-semibold w-12 text-right">{row.openRate}</span>
-                </div>
-              </div>
-              <span className="text-sm text-foreground">
-                <span className="md:hidden text-xs text-muted-foreground">CTR : </span>
-                {row.ctr}
-              </span>
-              <span className="text-sm text-foreground">
-                <span className="md:hidden text-xs text-muted-foreground">Coût : </span>
-                {row.cost}
-              </span>
-              <span className="text-sm text-foreground">
-                <span className="md:hidden text-xs text-muted-foreground">Rétention : </span>
-                {row.retention}
-              </span>
-            </div>
-          ))}
-
-          <p className="mt-4 text-xs text-muted-foreground">
-            Sources : Médiamétrie, Mobiloud, PassKit, Rivo. Taux constatés sur l&apos;ensemble du marché.
+            <Calendar size={12} /> Calendrier officiel
+          </span>
+          <h2
+            className="mt-4 text-3xl lg:text-[40px] lg:leading-[48px]"
+            style={{ fontFamily: "var(--font-ginto-nord)", fontWeight: 500 }}
+          >
+            La réforme en 2 dates clés.
+          </h2>
+          <p
+            className="text-base text-muted-foreground mt-4 max-w-2xl mx-auto"
+            style={{ fontFamily: "var(--font-maison-neue)" }}
+          >
+            Le calendrier a été confirmé en avril 2025. L&apos;amendement de
+            report a été rejeté par l&apos;Assemblée nationale.
           </p>
         </div>
 
-        {/* Additional stats grid */}
-        <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {additionalStats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl bg-white p-6 text-center shadow-sm">
+        <div className="mt-14 relative">
+          <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-foreground/15 hidden lg:block" />
+          <div className="space-y-8">
+            {timeline.map((step, idx) => (
+              <div
+                key={idx}
+                className={`relative flex flex-col lg:flex-row gap-5 lg:gap-12 ${
+                  idx % 2 === 1 ? "lg:flex-row-reverse" : ""
+                }`}
+              >
+                <div className="flex-1">
+                  <div className="rounded-2xl bg-white border border-border p-7 shadow-sm">
+                    <div className="flex flex-wrap items-center gap-3 mb-4">
+                      <span
+                        className="text-2xl text-foreground"
+                        style={{
+                          fontFamily: "var(--font-ginto-nord)",
+                          fontWeight: 500,
+                        }}
+                      >
+                        {step.date}
+                      </span>
+                      <span
+                        className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${step.color}`}
+                        style={{ fontFamily: "var(--font-maison-neue-extended)" }}
+                      >
+                        {step.badge}
+                      </span>
+                    </div>
+                    <h3
+                      className="text-lg text-foreground"
+                      style={{
+                        fontFamily: "var(--font-maison-neue-extended)",
+                        fontWeight: 600,
+                      }}
+                    >
+                      {step.title}
+                    </h3>
+                    <p
+                      className="mt-3 text-sm text-muted-foreground leading-relaxed"
+                      style={{ fontFamily: "var(--font-maison-neue)" }}
+                    >
+                      {step.detail}
+                    </p>
+                  </div>
+                </div>
+                <div className="hidden lg:flex w-12 items-start justify-center pt-7">
+                  <span className="block w-4 h-4 rounded-full bg-green-deep ring-4 ring-beige" />
+                </div>
+                <div className="hidden lg:block flex-1" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Compact stats grid */}
+        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {compactStats.map((s) => (
+            <div
+              key={s.label}
+              className="rounded-2xl bg-white p-6 text-center shadow-sm"
+            >
               <p
                 className="text-3xl lg:text-4xl text-foreground"
                 style={{ fontFamily: "var(--font-ginto-nord)", fontWeight: 500 }}
               >
-                {stat.value}
+                {s.value}
               </p>
               <p
                 className="mt-2 text-sm text-muted-foreground leading-snug"
                 style={{ fontFamily: "var(--font-maison-neue)" }}
               >
-                {stat.label}
+                {s.label}
               </p>
-              <p className="text-xs text-muted-foreground/60 mt-1">
-                {stat.source}
+              <p className="text-[11px] text-muted-foreground/55 mt-1">
+                Source : {s.source}
               </p>
             </div>
           ))}
+        </div>
+
+        {/* Risk callout */}
+        <div className="mt-10 rounded-2xl bg-foreground text-white p-6 lg:p-8 flex flex-col lg:flex-row gap-5 items-start lg:items-center">
+          <div className="flex-shrink-0 h-12 w-12 rounded-full bg-white/10 flex items-center justify-center">
+            <AlertTriangle size={22} className="text-green" />
+          </div>
+          <div className="flex-1">
+            <p
+              className="text-lg"
+              style={{
+                fontFamily: "var(--font-maison-neue-extended)",
+                fontWeight: 600,
+              }}
+            >
+              Si vous attendez septembre 2026, c&apos;est déjà trop tard.
+            </p>
+            <p
+              className="mt-1 text-sm text-white/75"
+              style={{ fontFamily: "var(--font-maison-neue)" }}
+            >
+              Vos clients corporate vont exiger Factur-X dès la rentrée 2026.
+              Les éditeurs prennent jusqu&apos;à 4 semaines pour activer un
+              compte.
+            </p>
+          </div>
+          <a
+            href="/blog/calendrier-facturation-electronique-2026-2027"
+            className="rounded-full bg-green px-6 py-3 text-sm font-bold text-foreground hover:bg-green-hover transition-colors whitespace-nowrap"
+            style={{ fontFamily: "var(--font-maison-neue-extended)" }}
+          >
+            Lire le calendrier complet →
+          </a>
         </div>
       </div>
     </section>

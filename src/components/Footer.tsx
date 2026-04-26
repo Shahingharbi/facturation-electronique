@@ -1,196 +1,150 @@
+import { Logo } from "./Logo";
+
+const productLinks = [
+  { href: "/logiciel-facturation-electronique-gratuit", label: "Logiciel gratuit" },
+  { href: "/factur-x-gratuit", label: "Factur-X & formats" },
+  { href: "/pdp-gratuit", label: "Choisir sa PDP" },
+  { href: "/blog/comparatif-logiciels-facturation-electronique-gratuits", label: "Comparatif 2026" },
+  { href: "/tarifs", label: "Tarifs" },
+];
+
+const audienceLinks = [
+  { href: "/auto-entrepreneur", label: "Auto-entrepreneurs" },
+  { href: "/freelance", label: "Freelances" },
+  { href: "/tpe-pme", label: "TPE & PME" },
+];
+
+const resourceLinks = [
+  { href: "/qu-est-ce-que-la-facturation-electronique", label: "Qu'est-ce que c'est ?" },
+  { href: "/calendrier-facturation-electronique", label: "Calendrier 2026-2027" },
+  { href: "/blog", label: "Blog" },
+  { href: "/faq", label: "FAQ" },
+];
+
+const legalLinks = [
+  { href: "/mentions-legales", label: "Mentions légales" },
+  { href: "/politique-confidentialite", label: "Confidentialité" },
+  { href: "/cgu", label: "CGU" },
+];
+
 export function Footer() {
   return (
-    <footer className="bg-foreground text-white pt-16 pb-8">
+    <footer className="bg-foreground text-white pt-20 pb-8">
       <div className="mx-auto max-w-[1280px] px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Column 1: Brand */}
-          <div>
-            <a
-              href="/"
-              className="text-2xl font-bold text-white tracking-tight"
-              style={{ fontFamily: "var(--font-ginto-nord)" }}
-            >
-              FidPass
-            </a>
+        {/* Top: 100% gratuit promo strip */}
+        <div
+          className="rounded-3xl p-8 lg:p-10 mb-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
+          style={{ background: "#1e0f58" }}
+        >
+          <div className="max-w-2xl">
             <p
-              className="mt-4 text-sm text-white/60 leading-relaxed"
+              className="text-xs uppercase tracking-[0.2em] mb-2"
+              style={{
+                color: "#ff779b",
+                fontFamily: "var(--font-maison-neue-extended)",
+              }}
+            >
+              Plateforme agréée · 100% gratuit
+            </p>
+            <h3
+              className="text-2xl lg:text-3xl text-white"
+              style={{ fontFamily: "var(--font-ginto-nord)", fontWeight: 500 }}
+            >
+              Superindep, la facturation électronique gratuite des indépendants.
+            </h3>
+            <p
+              className="mt-3 text-sm lg:text-base text-white/80"
               style={{ fontFamily: "var(--font-maison-neue)" }}
             >
-              La carte de fidélité digitale pour les commerces de proximité.
-              Apple Wallet & Google Wallet.
-            </p>
-            <p
-              className="mt-6 text-sm text-white/60"
-              style={{ fontFamily: "var(--font-maison-neue)" }}
-            >
-              Fait avec <span className="text-red-400">&#10084;</span> en France
+              Émission, réception, archivage 10 ans, mentions obligatoires
+              automatiques. 0 € pour toujours. Conforme réforme 2026-2027.
             </p>
           </div>
-
-          {/* Column 2: Produit */}
-          <div>
-            <h4
-              className="text-base font-semibold mb-4"
-              style={{ fontFamily: "var(--font-maison-neue-extended)" }}
-            >
-              Produit
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="#features"
-                  className="text-sm text-white/70 hover:text-white transition-colors"
-                  style={{ fontFamily: "var(--font-maison-neue)" }}
-                >
-                  Fonctionnalités
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#how-it-works"
-                  className="text-sm text-white/70 hover:text-white transition-colors"
-                  style={{ fontFamily: "var(--font-maison-neue)" }}
-                >
-                  Comment ça marche
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#pricing"
-                  className="text-sm text-white/70 hover:text-white transition-colors"
-                  style={{ fontFamily: "var(--font-maison-neue)" }}
-                >
-                  Tarifs
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#stats"
-                  className="text-sm text-white/70 hover:text-white transition-colors"
-                  style={{ fontFamily: "var(--font-maison-neue)" }}
-                >
-                  Le wallet en chiffres
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Légal */}
-          <div>
-            <h4
-              className="text-base font-semibold mb-4"
-              style={{ fontFamily: "var(--font-maison-neue-extended)" }}
-            >
-              Légal
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-white/70 hover:text-white transition-colors"
-                  style={{ fontFamily: "var(--font-maison-neue)" }}
-                >
-                  Mentions légales
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-white/70 hover:text-white transition-colors"
-                  style={{ fontFamily: "var(--font-maison-neue)" }}
-                >
-                  Conditions générales de vente
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-white/70 hover:text-white transition-colors"
-                  style={{ fontFamily: "var(--font-maison-neue)" }}
-                >
-                  Politique de confidentialité
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-white/70 hover:text-white transition-colors"
-                  style={{ fontFamily: "var(--font-maison-neue)" }}
-                >
-                  Blog
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Contact */}
-          <div>
-            <h4
-              className="text-base font-semibold mb-4"
-              style={{ fontFamily: "var(--font-maison-neue-extended)" }}
-            >
-              Contact
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="mailto:contact@fidpass.fr"
-                  className="text-sm text-white/70 hover:text-white transition-colors"
-                  style={{ fontFamily: "var(--font-maison-neue)" }}
-                >
-                  contact@fidpass.fr
-                </a>
-              </li>
-            </ul>
-
-            {/* Social links */}
-            <div className="flex gap-4 mt-8">
-              <a
-                href="#"
-                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white/50 transition-colors text-xs font-bold"
-              >
-                in
-              </a>
-              <a
-                href="#"
-                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white/50 transition-colors text-xs font-bold"
-              >
-                ig
-              </a>
-              <a
-                href="#"
-                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white/50 transition-colors text-xs font-bold"
-              >
-                X
-              </a>
-              <a
-                href="#"
-                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white/50 transition-colors text-xs font-bold"
-              >
-                f
-              </a>
-            </div>
-          </div>
+          <a
+            href="/logiciel-facturation-electronique-gratuit"
+            className="inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-bold whitespace-nowrap"
+            style={{
+              background: "#ff779b",
+              color: "#1e0f58",
+              fontFamily: "var(--font-maison-neue-extended)",
+            }}
+          >
+            Créer mon compte gratuit →
+          </a>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
+          <div className="col-span-2">
+            <Logo variant="white" />
+            <p
+              className="mt-5 text-sm text-white/60 leading-relaxed max-w-xs"
+              style={{ fontFamily: "var(--font-maison-neue)" }}
+            >
+              Superindep, plateforme agréée pour la facturation électronique.
+              Conforme réforme 2026-2027. 100% gratuit, à vie.
+            </p>
+            <p
+              className="mt-6 text-xs text-white/50"
+              style={{ fontFamily: "var(--font-maison-neue)" }}
+            >
+              Hébergé en France 🇫🇷 · Conforme RGPD · 4,8/5 sur Google
+            </p>
+          </div>
+
+          <FooterColumn title="Logiciel" links={productLinks} />
+          <FooterColumn title="Pour qui ?" links={audienceLinks} />
+          <FooterColumn title="Ressources" links={resourceLinks} />
+        </div>
+
+        <div className="mt-14 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs text-white/40">
-            &copy; 2026 FidPass. Tous droits réservés.
+            © {new Date().getFullYear()} Superindep · Tous droits réservés.
           </p>
-          <div className="flex flex-wrap gap-4">
-            <a href="#" className="text-xs text-white/40 hover:text-white/70 transition-colors">
-              Mentions légales
-            </a>
-            <a href="#" className="text-xs text-white/40 hover:text-white/70 transition-colors">
-              CGV
-            </a>
-            <a href="#" className="text-xs text-white/40 hover:text-white/70 transition-colors">
-              Confidentialité
-            </a>
+          <div className="flex flex-wrap gap-5">
+            {legalLinks.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="text-xs text-white/50 hover:text-white transition-colors"
+              >
+                {l.label}
+              </a>
+            ))}
           </div>
         </div>
       </div>
     </footer>
+  );
+}
+
+function FooterColumn({
+  title,
+  links,
+}: {
+  title: string;
+  links: { href: string; label: string }[];
+}) {
+  return (
+    <div>
+      <h4
+        className="text-sm font-semibold mb-4 uppercase tracking-wider text-white/80"
+        style={{ fontFamily: "var(--font-maison-neue-extended)" }}
+      >
+        {title}
+      </h4>
+      <ul className="space-y-2.5">
+        {links.map((l) => (
+          <li key={l.href}>
+            <a
+              href={l.href}
+              className="text-sm text-white/65 hover:text-white transition-colors"
+              style={{ fontFamily: "var(--font-maison-neue)" }}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
